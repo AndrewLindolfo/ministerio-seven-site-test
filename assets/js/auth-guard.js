@@ -1,12 +1,15 @@
 import { logout, watchAuth, validateAdminUser } from "./auth.js";
 import { canAccessAdminPage } from "./services/admin-permissions-service.js";
 import { getAdminSiteUrl, getPublicSiteUrl } from "./config.js";
+import { isUserBlocked, syncUserRecord } from "./services/public-user-service.js";
 
 function resolveAdminPageKey() {
   const path = window.location.pathname.toLowerCase();
   const params = new URLSearchParams(window.location.search);
   if (path.endsWith("/admin/index.html")) return "dashboard";
   if (path.endsWith("/admin/admins.html")) return "admins";
+  if (path.endsWith("/admin/integrantes.html")) return "integrantes";
+  if (path.endsWith("/admin/pessoas.html")) return "pessoas";
   if (path.endsWith("/admin/musicas.html")) return "musicas";
   if (path.endsWith("/admin/editor-musica.html")) return params.get("id") ? "editor-musica-edit" : "editor-musica-create";
   if (path.endsWith("/admin/cifras.html")) return "cifras";
@@ -44,6 +47,13 @@ export function protectAdminPage() {
         await logout();
         return;
       }
+
+      if (await isUserBlocked(user.uid)) {
+        alert("Seu acesso ao site foi bloqueado.");
+        await logout();
+        return;
+      }
+      syncUserRecord(user).catch(() => {});
 
       const pageKey = resolveAdminPageKey();
       if (!canAccessAdminPage(validation.admin, pageKey)) {

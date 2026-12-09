@@ -14,7 +14,8 @@ import {
   limit,
   serverTimestamp,
   increment,
-  onSnapshot
+  onSnapshot,
+  writeBatch
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 export { serverTimestamp, increment };
@@ -42,6 +43,14 @@ export async function addDocument(collectionName, data) {
 export async function setDocument(collectionName, id, data, options = {}) {
   await setDoc(doc(db, collectionName, id), data, options);
   return id;
+}
+
+export function getDocumentReference(collectionName, id) {
+  return doc(db, collectionName, id);
+}
+
+export function createWriteBatch() {
+  return writeBatch(db);
 }
 
 export async function getDocument(collectionName, id) {
