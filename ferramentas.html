@@ -211,6 +211,60 @@
           </div>
         </div>
       </article>
+
+      <article class="tool-card hidden" id="tool-card-gerador" data-tool="gerador" aria-hidden="true">
+        <div class="tool-card-head">
+          <div>
+            <span class="tool-chip">Integrantes</span>
+            <h2>Gerador de PowerPoint</h2>
+            <p>Escolha as músicas e o modelo: o site monta os slides com a letra das músicas do site, prontos para o PowerPoint.</p>
+          </div>
+          <div class="tool-head-actions">
+            <button type="button" class="tool-expand-btn" data-target="gerador">Abrir</button>
+            <button type="button" class="tool-focus-btn tool-icon-btn" data-target="gerador" aria-pressed="false" aria-label="Modo foco" title="Modo foco">👁</button>
+            <button type="button" class="tool-fullscreen-btn tool-icon-btn" data-target="gerador" aria-pressed="false" aria-label="Tela cheia" title="Tela cheia">⛶</button>
+          </div>
+        </div>
+
+        <div class="tool-body hidden" id="tool-body-gerador">
+          <div class="tool-inline-actions">
+            <button type="button" class="tool-collapse-btn" data-target="gerador">Fechar</button>
+          </div>
+
+          <div class="gerador-panel">
+            <div class="gerador-controls">
+              <label class="gerador-field">
+                <span>Buscar música</span>
+                <input type="search" id="gerador-busca" placeholder="Digite o nome da música…" autocomplete="off" />
+              </label>
+              <label class="gerador-field">
+                <span>Modelo</span>
+                <select id="gerador-modelo"></select>
+              </label>
+            </div>
+
+            <div class="gerador-list-head">
+              <span id="gerador-contagem">Nenhuma música marcada</span>
+              <div class="tool-actions-row">
+                <button type="button" id="gerador-marcar">Marcar todas</button>
+                <button type="button" id="gerador-desmarcar">Desmarcar todas</button>
+              </div>
+            </div>
+
+            <div class="gerador-list" id="gerador-lista" role="group" aria-label="Músicas"></div>
+
+            <div class="tool-actions-row gerador-actions">
+              <button type="button" id="gerador-gerar" class="button-primary" disabled>Gerar PowerPoint</button>
+            </div>
+
+            <div class="gerador-progress hidden" id="gerador-progresso">
+              <div class="gerador-progress-bar"><span id="gerador-barra"></span></div>
+              <p id="gerador-status" role="status" aria-live="polite"></p>
+              <ul id="gerador-falhas" class="gerador-falhas"></ul>
+            </div>
+          </div>
+        </div>
+      </article>
     </div>
   </section>
 </main>
@@ -230,5 +284,6 @@
 
 <script type="module" src="assets/js/app.js"></script>
 <script type="module" src="assets/js/pages/ferramentas.js"></script>
+<script type="module" src="assets/js/pages/ferramentas-gerador.js"></script>
 </body>
 </html>

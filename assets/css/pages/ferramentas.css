@@ -141,3 +141,28 @@ html[data-theme="light"] .metronome-beat.is-primary.is-active{
   border-color:#e18e24;
   box-shadow:0 0 0 2px rgba(245,155,58,.28), 0 4px 12px rgba(245,155,58,.18);
 }
+
+/* gerador de PowerPoint */
+.tool-card.hidden{display:none!important}
+.gerador-panel{display:grid;gap:16px}
+.gerador-controls{display:grid;grid-template-columns:minmax(0,1fr) minmax(180px,260px);gap:14px}
+.gerador-field{display:grid;gap:8px}
+.gerador-field span{color:var(--text-soft);font-size:.9rem}
+.gerador-field input,.gerador-field select{min-height:42px;padding:0 14px;border-radius:16px;border:1px solid var(--border);background:rgba(255,255,255,.03);color:var(--text);width:100%}
+.gerador-list-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;color:var(--text-soft);font-size:.92rem}
+.gerador-list{max-height:min(52vh,460px);overflow:auto;border:1px solid var(--border);border-radius:18px;background:rgba(255,255,255,.02);padding:6px}
+.gerador-item{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:12px;cursor:pointer}
+.gerador-item:hover{background:rgba(255,255,255,.05)}
+.gerador-item input{width:20px;height:20px;accent-color:#f59b3a;flex:none}
+.gerador-item small{display:block;color:var(--text-soft);font-size:.8rem}
+.gerador-vazio{padding:16px;color:var(--text-soft);margin:0}
+.gerador-actions .button-primary{min-height:46px;padding:0 22px;font-weight:700}
+.gerador-actions .button-primary:disabled{opacity:.5;cursor:not-allowed}
+.gerador-progress{display:grid;gap:8px}
+.gerador-progress.hidden{display:none}
+.gerador-progress-bar{height:14px;border-radius:999px;border:1px solid var(--border);background:rgba(255,255,255,.04);overflow:hidden}
+.gerador-progress-bar span{display:block;height:100%;width:0;background:linear-gradient(90deg,#f59b3a,#f7c46c);transition:width .25s ease}
+.gerador-progress p{margin:0;color:var(--text-soft)}
+.gerador-falhas{margin:0;padding-left:18px;color:#f5a3a3;font-size:.9rem}
+.gerador-falhas:empty{display:none}
+@media (max-width:600px){.gerador-controls{grid-template-columns:1fr}.gerador-list{max-height:55vh}.gerador-actions .button-primary{width:100%}}

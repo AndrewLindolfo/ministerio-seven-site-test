@@ -10,6 +10,7 @@ function resolveAdminPageKey() {
   if (path.endsWith("/admin/admins.html")) return "admins";
   if (path.endsWith("/admin/integrantes.html")) return "integrantes";
   if (path.endsWith("/admin/pessoas.html")) return "pessoas";
+  if (path.endsWith("/admin/modelos-slides.html")) return "modelos-slides";
   if (path.endsWith("/admin/musicas.html")) return "musicas";
   if (path.endsWith("/admin/editor-musica.html")) return params.get("id") ? "editor-musica-edit" : "editor-musica-create";
   if (path.endsWith("/admin/cifras.html")) return "cifras";

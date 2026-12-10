@@ -105,6 +105,8 @@ export function canAccessAdminPage(admin, pageKey = "") {
   switch (pageKey) {
     case "dashboard":
       return true;
+    case "modelos-slides":
+      return true; // qualquer ADM; o servidor do gerador confere de novo
     case "logs":
       return hasPermission(admin, "logs", "view");
     case "pessoas":

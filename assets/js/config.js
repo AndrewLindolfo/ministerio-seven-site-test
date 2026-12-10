@@ -8,6 +8,10 @@ export const SITE_CONFIG = {
   instagramHandle: "@ministeriosev7en",
   contatoEmail: "ministeriosev7enlouvor@gmail.com",
   defaultTheme: "dark",
+  // gerador de PowerPoint: servidor da galeria (VM 201). Este site entra no espaço "teste" do gerador.
+  slides: {
+    apiBase: "https://galeria-api.ministerioseven.site"
+  },
   collections: {
     admins: "admins",
     musicas: "musicas",

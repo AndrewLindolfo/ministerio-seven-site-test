@@ -8,6 +8,7 @@ import {
 import { watchAuth } from "../auth.js";
 import { recordAdminActivity } from "../services/admin-activity-service.js";
 import { takeCadastroPrefill } from "../lib/cadastro-prefill.js";
+import { slides } from "../services/slides-service.js";
 
 // Cadastro de integrantes do ambiente de teste. Segue o mesmo modelo de dados
 // do site oficial (coleção "integrantes", documento email_<e-mail>), sem a
@@ -16,6 +17,46 @@ import { takeCadastroPrefill } from "../lib/cadastro-prefill.js";
 const $ = (selector) => document.querySelector(selector);
 let members = [];
 let pendingPrefill = takeCadastroPrefill("integrante");
+// permissão do gerador de PowerPoint: fica no servidor da galeria (por e-mail), não no Firestore.
+// undefined = carregando, null = servidor fora do ar, Map = e-mail → pode usar
+let geradorPorEmail;
+const AVISO_GERADOR = "ADMs sempre podem usar. Para o integrante, o card aparece em Ferramentas depois que ele entrar no site com esta conta.";
+const emailNormal = (v) => String(v || "").trim().toLowerCase();
+
+function writeGerador(email = "") {
+  const input = $("#member-gerador");
+  input.checked = geradorPorEmail instanceof Map && geradorPorEmail.get(emailNormal(email)) === true;
+  input.disabled = !(geradorPorEmail instanceof Map);
+  $("#member-gerador-aviso").textContent = geradorPorEmail === undefined
+    ? "Carregando permissão do gerador…"
+    : geradorPorEmail === null
+      ? "Não foi possível falar com o servidor do gerador agora. Esta permissão não pode ser alterada neste momento; o resto do cadastro funciona normalmente."
+      : AVISO_GERADOR;
+}
+
+async function loadGerador() {
+  try {
+    const lista = await slides.permissoes();
+    geradorPorEmail = new Map(lista.map((p) => [p.email, p.gerador === true]));
+  } catch {
+    geradorPorEmail = null;
+  }
+  writeGerador($("#member-email").value);
+}
+
+async function saveGerador(email) {
+  if (!(geradorPorEmail instanceof Map)) return "";
+  const chave = emailNormal(email);
+  const quer = $("#member-gerador").checked;
+  if ((geradorPorEmail.get(chave) === true) === quer) return "";
+  try {
+    const salvo = await slides.salvarPermissao(chave, quer);
+    geradorPorEmail.set(salvo.email, salvo.gerador === true);
+    return "";
+  } catch (error) {
+    return ` Atenção: a permissão do gerador não foi salva (${error?.message || "servidor indisponível"}).`;
+  }
+}
 
 function escapeHtml(value = "") {
   return String(value).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#039;");
@@ -52,6 +93,7 @@ function resetForm() {
   $("#member-active").checked = true;
   $("#member-uid-status").textContent = "No primeiro login com e-mail confirmado, a conta será vinculada automaticamente a este integrante.";
   writePermissions();
+  writeGerador("");
 }
 
 function loadMember(member) {
@@ -61,6 +103,7 @@ function loadMember(member) {
   $("#member-active").checked = member.active === true;
   $("#member-uid-status").textContent = member.uid ? "Esta conta já está vinculada ao integrante." : "Aguardando o primeiro login desta conta.";
   writePermissions(member);
+  writeGerador(member.email);
 }
 
 function applyPrefill() {
@@ -87,6 +130,7 @@ function permissionTags(member) {
     .filter(([, enabled]) => enabled)
     .map(([key]) => ({ create: "Criar ensaio", edit: "Editar ensaio", delete: "Excluir ensaio" }[key]));
   if (permissions.tutoriais.view) tags.push("Ver tutoriais");
+  if (geradorPorEmail instanceof Map && geradorPorEmail.get(emailNormal(member.email)) === true) tags.push("Gerador de PowerPoint");
   return tags;
 }
 
@@ -115,6 +159,10 @@ function renderList() {
     button.disabled = true;
     try {
       await removeMember(member.id);
+      // tira também a permissão do gerador (se o servidor estiver no ar)
+      if (geradorPorEmail instanceof Map && geradorPorEmail.get(emailNormal(member.email))) {
+        await slides.salvarPermissao(emailNormal(member.email), false).then(() => geradorPorEmail.set(emailNormal(member.email), false)).catch(() => {});
+      }
       recordAdminActivity({ action: "delete", module: "integrantes", itemId: member.id, itemName: member.name || member.email }).catch(() => {});
       members = members.filter((item) => item.id !== member.id);
       renderList();
@@ -141,11 +189,12 @@ document.addEventListener("DOMContentLoaded", () => {
     setStatus("Salvando integrante…");
     try {
       const savedId = await saveMember(payload, existingId);
+      const avisoGerador = await saveGerador(payload.email);
       recordAdminActivity({ action: existingId ? "update" : "create", module: "integrantes", itemId: savedId, itemName: payload.name, details: payload.email }).catch(() => {});
       resetForm();
       members = await listMembers();
       renderList();
-      setStatus("Integrante salvo com sucesso.");
+      setStatus(`Integrante salvo com sucesso.${avisoGerador}`, !!avisoGerador);
     } catch (error) {
       setStatus(error?.message || "Não foi possível salvar o integrante.", true);
     } finally {
@@ -163,6 +212,8 @@ watchAuth(async (user) => {
     renderList();
     applyPrefill();
     loaded = true;
+    await loadGerador();
+    renderList();
   } catch (error) {
     setStatus(error?.message || "Não foi possível carregar os integrantes.", true);
   }

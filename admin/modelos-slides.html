@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Modelos de slides | Admin Seven</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@700;800&display=swap" />
+  <link rel="stylesheet" href="../assets/css/main.css" />
+  <link rel="stylesheet" href="../assets/css/theme.css" />
+  <link rel="stylesheet" href="../assets/css/layout.css" />
+  <link rel="stylesheet" href="../assets/css/responsive.css" />
+  <link rel="stylesheet" href="../assets/css/admin.css" />
+  <link rel="stylesheet" href="../assets/css/pages/admin-admins.css" />
+  <link rel="stylesheet" href="../assets/css/pages/admin-modelos-slides.css" />
+</head>
+<body>
+<header class="admin-topbar"><div class="container admin-topbar-inner">
+  <a href="./index.html" class="admin-brand"><img src="../assets/img/v7/icon_120.png" alt="V7" class="admin-v7" /><strong>Área de Administração</strong></a>
+  <div class="header-actions"><button type="button" id="theme-toggle" aria-label="Alternar tema">🌙</button><div class="admin-account"><button type="button" id="admin-account-toggle">Conta</button><div id="admin-account-menu" class="admin-account-menu hidden"><img id="admin-user-photo" src="../assets/img/v7/icon_120.png" alt="Conta" class="admin-user-photo" /><p id="admin-user-email"></p><button type="button" id="admin-logout-button">Sair</button></div></div></div>
+</div></header>
+<main class="admin-section-page"><section class="container">
+  <a href="./index.html" class="admin-back-link">← Voltar ao painel</a>
+  <h1>Modelos de slides</h1>
+  <p class="admin-intro">Modelos usados pelo Gerador de PowerPoint (em Ferramentas). Cada modelo guarda o fundo, a logo do slide final, a fonte e onde a letra fica no slide.</p>
+
+  <div class="slides-start">
+    <form id="slides-importar" class="admin-form slides-card">
+      <h2>Importar de um PowerPoint pronto</h2>
+      <p class="slides-help">Envie um .pptx feito no PowerPoint: o 1º slide é o título e o 2º é um slide de letra. O sistema lê o fundo, a posição e o tamanho do texto, a fonte embutida e recorta a logo do topo do fundo.</p>
+      <label class="admin-field-block"><span>Nome do modelo</span><input type="text" id="importar-nome" maxlength="80" placeholder="Ex.: Padrão Seven" required /></label>
+      <label class="admin-field-block"><span>Arquivo .pptx</span><input type="file" id="importar-arquivo" accept=".pptx,application/vnd.openxmlformats-officedocument.presentationml.presentation" required /></label>
+      <div class="admin-form-actions"><button type="submit" class="button-primary">Importar</button></div>
+    </form>
+    <form id="slides-novo" class="admin-form slides-card">
+      <h2>Criar do zero</h2>
+      <p class="slides-help">Começa com os valores padrão (Open Sans Bold, título 119, letra 88, 2 linhas por slide). Depois envie o fundo e ajuste a caixa da letra na prévia.</p>
+      <label class="admin-field-block"><span>Nome do modelo</span><input type="text" id="novo-nome" maxlength="80" required /></label>
+      <div class="admin-form-actions"><button type="submit" class="button-outline">Criar modelo</button></div>
+    </form>
+  </div>
+  <p id="slides-status" class="admin-form-status" role="status" aria-live="polite"></p>
+
+  <section id="slides-editor" class="slides-card slides-editor hidden" aria-label="Editar modelo">
+    <div class="slides-editor-head">
+      <h2>Editar: <span id="ed-titulo"></span></h2>
+      <button type="button" id="ed-fechar" class="button-outline">Fechar</button>
+    </div>
+
+    <div class="slides-editor-grid">
+      <div class="slides-previews">
+        <figure>
+          <figcaption>Título <small>(arraste a caixa ou puxe o canto)</small></figcaption>
+          <div class="slides-stage" id="prev-titulo" data-caixa="caixaTitulo"><div class="slides-box"><div class="slides-text"></div><span class="slides-handle" aria-hidden="true"></span></div></div>
+        </figure>
+        <figure>
+          <figcaption>Letra <small>(arraste a caixa ou puxe o canto)</small></figcaption>
+          <div class="slides-stage" id="prev-letra" data-caixa="caixaLetra"><div class="slides-box"><div class="slides-text"></div><span class="slides-handle" aria-hidden="true"></span></div></div>
+        </figure>
+        <figure>
+          <figcaption>Slide final</figcaption>
+          <div class="slides-stage slides-stage-final" id="prev-final"><img alt="" class="slides-logo hidden" /></div>
+        </figure>
+      </div>
+
+      <form id="ed-form" class="admin-form slides-form">
+        <label class="admin-field-block"><span>Nome</span><input type="text" id="ed-nome" maxlength="80" required /></label>
+
+        <fieldset class="slides-fieldset">
+          <legend>Imagens</legend>
+          <label class="admin-field-block"><span>Fundo (qualquer imagem retangular; é ajustada para 16:9 sem distorcer)</span><input type="file" data-imagem="fundo" accept="image/png,image/jpeg,image/webp" /></label>
+          <label class="admin-field-block"><span>Fundo do título (opcional)</span><input type="file" data-imagem="fundoTitulo" accept="image/png,image/jpeg,image/webp" /></label>
+          <button type="button" class="button-outline slides-small" data-remover="fundoTitulo">Usar o mesmo fundo no título</button>
+          <label class="admin-field-block"><span>Logo do slide final (PNG com fundo transparente fica melhor)</span><input type="file" data-imagem="logo" accept="image/png,image/jpeg,image/webp" /></label>
+          <button type="button" class="button-outline slides-small" data-remover="logo">Sem logo</button>
+        </fieldset>
+
+        <fieldset class="slides-fieldset">
+          <legend>Texto</legend>
+          <div class="admin-grid-two">
+            <label class="admin-field-block"><span>Fonte</span><input type="text" id="ed-fonte" maxlength="64" /></label>
+            <label class="admin-field-block"><span>Cor</span><input type="color" id="ed-cor" /></label>
+            <label class="admin-field-block"><span>Tamanho do título (pt)</span><input type="number" id="ed-tamanhoTitulo" min="8" max="400" /></label>
+            <label class="admin-field-block"><span>Tamanho da letra (pt)</span><input type="number" id="ed-tamanhoLetra" min="8" max="400" /></label>
+            <label class="admin-field-block"><span>Tamanho mínimo (pt)</span><input type="number" id="ed-tamanhoMinimo" min="8" max="400" /></label>
+            <label class="admin-field-block"><span>Linhas por slide</span><input type="number" id="ed-linhasPorSlide" min="1" max="8" /></label>
+            <label class="admin-field-block"><span>Alinhamento</span><select id="ed-alinhamento"><option value="esquerda">Esquerda</option><option value="centro">Centro</option><option value="direita">Direita</option></select></label>
+            <label class="admin-permission-row"><span>Negrito</span><span class="admin-switch"><input type="checkbox" id="ed-negrito" /><span class="admin-switch-slider"></span></span></label>
+          </div>
+          <p class="slides-help">Se a letra não couber, o tamanho diminui sozinho até o mínimo. Fontes embutidas no modelo: <strong id="ed-fontes">nenhuma</strong>.</p>
+        </fieldset>
+
+        <fieldset class="slides-fieldset">
+          <legend>Caixas (polegadas, slide de 20 × 11,25)</legend>
+          <div class="slides-box-fields" data-campos="caixaLetra">
+            <strong>Letra</strong>
+            <label>X <input type="number" step="0.01" data-k="x" /></label><label>Y <input type="number" step="0.01" data-k="y" /></label>
+            <label>Largura <input type="number" step="0.01" data-k="w" /></label><label>Altura <input type="number" step="0.01" data-k="h" /></label>
+          </div>
+          <div class="slides-box-fields" data-campos="caixaTitulo">
+            <strong>Título</strong>
+            <label>X <input type="number" step="0.01" data-k="x" /></label><label>Y <input type="number" step="0.01" data-k="y" /></label>
+            <label>Largura <input type="number" step="0.01" data-k="w" /></label><label>Altura <input type="number" step="0.01" data-k="h" /></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="slides-fieldset">
+          <legend>Slide final</legend>
+          <label class="admin-permission-row"><span>Cor automática (a cor predominante do fundo)</span><span class="admin-switch"><input type="checkbox" id="ed-corAuto" /><span class="admin-switch-slider"></span></span></label>
+          <div class="admin-grid-two">
+            <label class="admin-field-block"><span>Cor do slide final</span><input type="color" id="ed-corFinal" /></label>
+            <label class="admin-field-block"><span>Largura da logo (pol)</span><input type="number" step="0.1" min="0.5" max="19" id="ed-logoLargura" /></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="slides-fieldset">
+          <legend>Uso</legend>
+          <label class="admin-permission-row"><span>Modelo ativo (aparece no gerador)</span><span class="admin-switch"><input type="checkbox" id="ed-ativo" /><span class="admin-switch-slider"></span></span></label>
+          <label class="admin-permission-row"><span>Modelo padrão (já vem escolhido)</span><span class="admin-switch"><input type="checkbox" id="ed-padrao" /><span class="admin-switch-slider"></span></span></label>
+        </fieldset>
+
+        <div class="admin-form-actions">
+          <button type="submit" class="button-primary">Salvar modelo</button>
+          <button type="button" id="ed-desfazer" class="button-outline">Desfazer alterações</button>
+        </div>
+        <p id="ed-status" class="admin-form-status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+  <h2 class="admin-subtitle">Modelos cadastrados</h2>
+  <div id="slides-lista"></div>
+</section></main>
+<div id="global-loading" class="global-loading hidden"><div class="spinner"></div></div>
+<script type="module" src="../assets/js/app.js"></script>
+<script type="module" src="../assets/js/auth-guard.js"></script>
+<script type="module" src="../assets/js/pages/admin-modelos-slides.js"></script>
+</body>
+</html>
